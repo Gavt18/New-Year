@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>С Новым 2027 годом! 🎄</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+  <div class="bg-layer" id="bgLayer"></div>
+  <canvas id="snowCanvas"></canvas>
+  <div class="garland" id="garland"></div>
+  <div class="santa" id="santa">🎅</div>
+
+  <!-- Салют -->
+  <canvas id="fireworksCanvas"></canvas>
+  <!-- Конфетти -->
+  <canvas id="confettiCanvas"></canvas>
+
+  <main class="content">
+
+    <header class="header">
+      <h1 class="title">До Нового <span class="title__year" id="titleYear">2027</span> года</h1>
+      <p class="subtitle">осталось совсем чуть-чуть… 🎆</p>
+    </header>
+
+    <section class="timer" aria-label="Таймер до Нового года">
+
+      <div class="house">
+        <div class="house__roof-wrap">
+          <div class="house__roof"></div>
+          <div class="house__snow"></div>
+        </div>
+        <div class="house__body">
+          <span class="timer__num" id="days">00</span>
+          <span class="timer__label">дней</span>
+        </div>
+      </div>
+
+      <div class="house">
+        <div class="house__roof-wrap">
+          <div class="house__roof"></div>
+          <div class="house__snow"></div>
+        </div>
+        <div class="house__body">
+          <span class="timer__num" id="hours">00</span>
+          <span class="timer__label">часов</span>
+        </div>
+      </div>
+
+      <div class="house">
+        <div class="house__roof-wrap">
+          <div class="house__roof"></div>
+          <div class="house__snow"></div>
+        </div>
+        <div class="house__body">
+          <span class="timer__num" id="minutes">00</span>
+          <span class="timer__label">минут</span>
+        </div>
+      </div>
+
+      <div class="house">
+        <div class="house__roof-wrap">
+          <div class="house__roof"></div>
+          <div class="house__snow"></div>
+        </div>
+        <div class="house__body">
+          <span class="timer__num" id="seconds">00</span>
+          <span class="timer__label">секунд</span>
+        </div>
+      </div>
+
+    </section>
+
+    <div class="controls">
+      <div class="bg-switch" id="bgSwitch"></div>
+      <button class="btn" id="snowBtn">❄ Снег: средне</button>
+      <button class="btn btn--accent" id="gameBtn">🎁 Поймай подарки</button>
+    </div>
+
+    <section class="blocks">
+
+      <article class="card card--tree">
+        <h3 class="card__title">🎄 Ёлка желаний</h3>
+        <div class="tree-wrap" id="treeWrap">
+          <button class="tree" id="tree" aria-label="Нарядить ёлку">🎄</button>
+        </div>
+        <p class="card__text" id="treeText">Нажми на ёлку, чтобы нарядить её</p>
+      </article>
+
+      <article class="card">
+        <h3 class="card__title">📝 Список желаний</h3>
+        <form class="wish-form" id="wishForm">
+          <input type="text" id="wishInput" placeholder="Что загадаешь?" maxlength="60" autocomplete="off">
+          <button type="submit" aria-label="Добавить">+</button>
+        </form>
+        <ul class="wish-list" id="wishList"></ul>
+      </article>
+
+      <article class="card">
+        <h3 class="card__title">🔮 Предсказание на 2027</h3>
+        <div class="fortune" id="fortune">Нажми «Погадать», чтобы узнать свою судьбу</div>
+        <button class="btn btn--small btn--accent" id="fortuneBtn">✨ Погадать</button>
+      </article>
+
+      <article class="card card--cracker">
+        <h3 class="card__title">🎆 Хлопушка</h3>
+        <button class="firecracker" id="firecracker" aria-label="Запустить конфетти">💥 БАХ!</button>
+        <p class="card__text">Нажми и запусти конфетти!</p>
+      </article>
+
+      <article class="card">
+        <h3 class="card__title">🕯 Факты о Новом годе</h3>
+        <p class="fact" id="fact">…</p>
+      </article>
+
+    </section>
+
+    <footer class="footer">
+      <span class="footer__hint">🎆 Кликни по небу — запусти салют!</span>
+      <button class="footer__hint-btn" id="secretHint" title="Секрет" aria-label="Подсказка">🤫</button>
+    </footer>
+  </main>
+
+  <!-- МИНИ-ИГРА -->
+  <div class="game-overlay" id="gameOverlay" role="dialog" aria-label="Мини-игра">
+    <div class="game">
+      <div class="game__head">
+        <div class="game__stat">Поймано: <b id="gameScore">0</b></div>
+        <div class="game__stat">Время: <b id="gameTime">30</b></div>
+        <button class="game__close" id="gameClose" aria-label="Закрыть">✕</button>
+      </div>
+      <div class="game__field" id="gameField">
+        <div class="game__result" id="gameResult"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- МОДАЛКА СЕКРЕТА -->
+  <div class="secret-modal" id="secretModal" role="dialog" aria-label="Секрет">
+    <div class="secret-modal__content">
+      <div class="secret-modal__emoji">🎉</div>
+      <h2 class="secret-modal__title">Секрет найден!</h2>
+      <p class="secret-modal__text">Ты раскрыл пасхалку! Пусть 2027 год принесёт тебе всё, о чём мечтаешь. Салют в твою честь!</p>
+      <button class="secret-modal__close" id="secretClose">Закрыть</button>
+    </div>
+  </div>
+
+  <script src="index.js"></script>
+</body>
+</html>
